@@ -1,0 +1,163 @@
+<Window x:Class="AceSync.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="AceSync  ·  Estúdio" Style="{StaticResource Shell}" Width="1360" Height="860" MinWidth="720" MinHeight="520"
+ WindowStartupLocation="CenterScreen" PreviewKeyDown="OnKey" SizeChanged="ResizePanels">
+ <Grid x:Name="Root" Background="{StaticResource Ink}" RenderOptions.BitmapScalingMode="HighQuality">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+  <Border x:Name="Header" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,10">
+   <DockPanel>
+    <Image Source="Assets/acesync.png" Width="145" Height="40" HorizontalAlignment="Left" AutomationProperties.Name="AceSync"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Border BorderBrush="#514429" BorderThickness="1" Background="#241F14" CornerRadius="15" Padding="12,4" VerticalAlignment="Center" Margin="0,0,14,0">
+      <TextBlock Text="Simulação" Foreground="{StaticResource Light}" FontSize="12"/>
+     </Border>
+     <Button x:Name="Help" Tag="{StaticResource ihelp}" ToolTip="Ajuda" AutomationProperties.Name="Ajuda" Click="Action"/>
+     <Button x:Name="Settings" Tag="{StaticResource isettings}" ToolTip="Cenários de teste" AutomationProperties.Name="Cenários de teste" Click="Action"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Border x:Name="Sidebar" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Width="222" Padding="15,20">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Bottom" x:Name="BrandFooter">
+      <Button x:Name="Guide" Style="{StaticResource Nav}" Tag="{StaticResource ipalette}" Content="Design System" Click="Action"/>
+      <Separator Margin="0,12"/>
+      <StackPanel Orientation="Horizontal" Margin="8,2">
+       <Image Source="Assets/ace.png" Width="27"/><TextBlock Text="CodeAce" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,36,0"/>
+       <TextBlock Text="v0.4" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
+      </StackPanel>
+     </StackPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <TextBlock Text="ESPAÇO DE TRABALHO" Style="{StaticResource Caption}" Margin="10,4,0,12"/>
+       <Button x:Name="Studio" Style="{StaticResource Nav}" Tag="{StaticResource iscreen}" Background="#2A2518" Foreground="{StaticResource Light}" Content="Espelhamento" Click="Action"/>
+       <Button x:Name="Devices" Style="{StaticResource Nav}" Tag="{StaticResource idevices}" Content="Dispositivos" Click="Action"/>
+       <Button x:Name="Agents" Style="{StaticResource Nav}" Tag="{StaticResource ibot}" Content="Agentes de IA" Click="Action"/>
+       <Button x:Name="History" Style="{StaticResource Nav}" Tag="{StaticResource iclock}" Content="Atividade" Click="Action"/>
+       <Separator Margin="0,20,0,10"/>
+       <DockPanel><TextBlock Text="DISPOSITIVOS" Style="{StaticResource Caption}" Margin="10,0" VerticalAlignment="Center"/>
+        <StackPanel HorizontalAlignment="Right"><Button x:Name="Add" Tag="{StaticResource iplus}" ToolTip="Escolher dispositivo" AutomationProperties.Name="Escolher dispositivo" Click="Action"/></StackPanel>
+       </DockPanel>
+       <Button x:Name="PhoneA" Style="{StaticResource Nav}" Tag="{StaticResource iphone}" AutomationProperties.Name="iPhone 16" Click="Action">
+    <Grid Width="141"><StackPanel><TextBlock Text="iPhone 16"/><TextBlock x:Name="PhoneAStatus" Style="{StaticResource Caption}"/></StackPanel>
+    <Ellipse x:Name="PhoneADot" Width="7" Height="7" HorizontalAlignment="Right"/></Grid></Button>
+       <Button x:Name="PhoneB" Style="{StaticResource Nav}" Tag="{StaticResource iphone}" AutomationProperties.Name="Pixel 9" Click="Action">
+    <Grid Width="141"><StackPanel><TextBlock Text="Pixel 9"/><TextBlock x:Name="PhoneBStatus" Style="{StaticResource Caption}"/></StackPanel>
+    <Ellipse x:Name="PhoneBDot" Width="7" Height="7" HorizontalAlignment="Right"/></Grid></Button>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+   <DockPanel Grid.Column="1" x:Name="Center" Margin="28,20,28,26">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Reclaim" Style="{StaticResource Primary}" Content="Retomar controle" Click="Action" Margin="0,0,12,0"/>
+      <Button x:Name="End" Click="Action" Background="#1A1A1A" BorderBrush="#393939" FontSize="13"/>
+     </StackPanel>
+     <StackPanel>
+      <TextBlock x:Name="TitleText" Text="Espelhamento" FontSize="28" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+       <Ellipse x:Name="StatusDot" Width="7" Height="7" Margin="2,0,8,0"/>
+       <TextBlock x:Name="Status" Foreground="#C6C6C6" FontSize="13" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock x:Name="Duration" Style="{StaticResource Caption}" FontFamily="Consolas" Margin="13,2,0,0"/>
+      </StackPanel>
+     </StackPanel>
+    </DockPanel>
+    <Border CornerRadius="18" BorderThickness="1" BorderBrush="#343434" ClipToBounds="True">
+     <Border.Background><RadialGradientBrush><GradientStop Color="#272318"/><GradientStop Color="#141414" Offset="1"/></RadialGradientBrush></Border.Background>
+     <Grid>
+      <Border CornerRadius="18"><Border.Background>
+       <DrawingBrush TileMode="Tile" Viewport="0,0,18,18" ViewportUnits="Absolute" Viewbox="0,0,18,18" ViewboxUnits="Absolute">
+        <DrawingBrush.Drawing><GeometryDrawing Brush="#21FFFFFF"><GeometryDrawing.Geometry><EllipseGeometry Center="9,9" RadiusX=".8" RadiusY=".8"/></GeometryDrawing.Geometry></GeometryDrawing></DrawingBrush.Drawing>
+       </DrawingBrush>
+      </Border.Background></Border>
+      <Viewbox x:Name="Preview" Margin="24,32,24,88">
+       <Grid x:Name="Phone" Width="258" Height="548">
+        <Border CornerRadius="43" Padding="3">
+         <Border.Background><LinearGradientBrush EndPoint="1,0.6"><GradientStop Color="#DDD7C8"/><GradientStop Color="#383733" Offset=".22"/><GradientStop Color="#ACA595" Offset=".5"/><GradientStop Color="#47433E" Offset="1"/></LinearGradientBrush></Border.Background>
+         <Border CornerRadius="40" Background="Black" Padding="5">
+          <Border CornerRadius="36">
+           <Border.Background><ImageBrush ImageSource="Assets/silk.png" Stretch="UniformToFill"/></Border.Background>
+           <Grid>
+            <Border x:Name="Notch" Width="72" Height="21" CornerRadius="14" Background="Black" VerticalAlignment="Top" Margin="0,8"/>
+            <TextBlock Text="▴▴▴  ▰" HorizontalAlignment="Right" Margin="0,10,21,0" FontSize="10"/>
+            <StackPanel Margin="0,55,0,0" HorizontalAlignment="Center" TextBlock.Foreground="#FFF3D1">
+             <TextBlock FontSize="13" Text="Terça-feira, 9 de junho" HorizontalAlignment="Center"/>
+             <TextBlock Text="09:41" FontWeight="SemiBold" FontSize="63" HorizontalAlignment="Center"/>
+            </StackPanel>
+            <Image Source="Assets/ace.png" Width="34" Height="34" VerticalAlignment="Bottom" Margin="0,0,0,100"/>
+            <Border Background="#25FFFFFF" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="23,0,23,34"><Path Data="{StaticResource iflash}" Stretch="Uniform" Width="14" Height="14" Stroke="White" StrokeThickness="1.2"/></Border>
+<Border Background="#25FFFFFF" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="23,0,23,34"><Path Data="{StaticResource icamera}" Stretch="Uniform" Width="14" Height="14" Stroke="White" StrokeThickness="1.2"/></Border>
+            <Border Height="3" Width="82" Background="White" CornerRadius="2" VerticalAlignment="Bottom" Margin="0,0,0,9"/>
+           </Grid>
+          </Border>
+         </Border>
+        </Border>
+       </Grid>
+      </Viewbox>
+      <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="290" Margin="16">
+       <Path Data="{StaticResource idevices}" Stretch="Uniform" Width="40" Height="40" Stroke="{StaticResource Gold}" StrokeThickness="2"/>
+       <TextBlock x:Name="EmptyTitle" TextAlignment="Center" FontSize="20" FontWeight="SemiBold" Margin="0,14,0,6"/>
+       <TextBlock x:Name="Explanation" Foreground="{StaticResource Muted}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20"/>
+       <Button x:Name="Choose" Style="{StaticResource Primary}" Content="Escolher dispositivo" Click="Action"/>
+      </StackPanel>
+      <StackPanel x:Name="Transport" VerticalAlignment="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="19,22" IsHitTestVisible="False">
+       <Path Data="{StaticResource iusb}" Stretch="Uniform" Width="15" Height="15" Stroke="#BBBBBB"/>
+       <TextBlock Text="USB-C" Style="{StaticResource Caption}" Margin="7,0"/>
+      </StackPanel>
+      <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10"><Button x:Name="Expand" Tag="{StaticResource iexpand}" ToolTip="Ampliar prévia (F11)" AutomationProperties.Name="Ampliar prévia (F11)" Click="Action"/></StackPanel>
+      <Border x:Name="Dock" CornerRadius="16" BorderThickness="1" BorderBrush="#404040" Background="#202020" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,18" Padding="8,5">
+       <StackPanel Orientation="Horizontal">
+        <Button x:Name="Sound" Tag="{StaticResource ivolume}" ToolTip="Silenciar" AutomationProperties.Name="Silenciar" Click="Action"/>
+        <Button x:Name="Rotate" Tag="{StaticResource irotate}" ToolTip="Girar tela" AutomationProperties.Name="Girar tela" Click="Action"/>
+        <Button x:Name="Shot" Tag="{StaticResource icamera}" ToolTip="Simular captura" AutomationProperties.Name="Simular captura" Click="Action"/>
+        <Border Width="1" Background="#494949" Height="22" Margin="7,0"/>
+        <Button x:Name="Record" Tag="{StaticResource irecord}" ToolTip="Simular gravação" AutomationProperties.Name="Simular gravação" Click="Action"/>
+       </StackPanel>
+      </Border>
+      <Border x:Name="Toast" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="6,0,6,82" CornerRadius="10" Padding="15,10" Background="#F7F6F2" Visibility="Collapsed">
+       <TextBlock x:Name="Message" Foreground="#111111" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      </Border>
+     </Grid>
+    </Border>
+   </DockPanel>
+   <Border x:Name="Inspector" Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Width="300">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="22,18,22,20">
+     <StackPanel>
+      <DockPanel><TextBlock Text="Sessão" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/><StackPanel HorizontalAlignment="Right"><Button x:Name="Options" Tag="{StaticResource imore}" ToolTip="Opções de sessão" AutomationProperties.Name="Opções de sessão" Click="Action"/></StackPanel></DockPanel>
+      <StackPanel x:Name="Identity" Orientation="Horizontal" Margin="0,16,0,18">
+       <Border x:Name="Mini" Height="64" Width="33" CornerRadius="7" BorderThickness="2" BorderBrush="#8D867A" Margin="0,0,13,0"><Border.Background><ImageBrush ImageSource="Assets/silk.png" Stretch="UniformToFill"/></Border.Background></Border>
+       <StackPanel VerticalAlignment="Center"><TextBlock x:Name="DeviceName" FontWeight="SemiBold" FontSize="18"/><TextBlock x:Name="Platform" Style="{StaticResource Caption}" Margin="0,3,0,0"/></StackPanel>
+      </StackPanel>
+      <DockPanel Margin="0,5"><TextBlock Text="Vídeo" Foreground="#B5B5B5"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Path x:Name="VideoIcon" Data="{StaticResource iusb}" Stretch="Uniform" Width="16" Height="16" Stroke="#CFCFCF" StrokeThickness="1.3" Margin="0,0,8,0"/><TextBlock x:Name="VideoValue" FontWeight="SemiBold" FontSize="13"/></StackPanel></DockPanel>
+<DockPanel Margin="0,7"><TextBlock Text="Entrada" Foreground="#B5B5B5"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Path x:Name="InputIcon" Data="{StaticResource iwifi}" Stretch="Uniform" Width="16" Height="16" Stroke="#CFCFCF" StrokeThickness="1.3" Margin="0,0,8,0"/><TextBlock x:Name="InputValue" FontWeight="SemiBold" FontSize="13"/></StackPanel></DockPanel>
+<DockPanel Margin="0,7"><TextBlock Text="Resolução" Foreground="#B5B5B5"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><TextBlock x:Name="ResolutionValue" FontWeight="SemiBold" FontSize="13"/></StackPanel></DockPanel>
+<DockPanel Margin="0,7"><TextBlock Text="Bateria" Foreground="#B5B5B5"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Path x:Name="BatteryIcon" Data="{StaticResource ibattery}" Stretch="Uniform" Width="16" Height="16" Stroke="#76DAB0" StrokeThickness="1.3" Margin="0,0,8,0"/><TextBlock x:Name="BatteryValue" FontWeight="SemiBold" FontSize="13"/></StackPanel></DockPanel>
+      <Separator x:Name="ControlDivider"/>
+      <TextBlock Text="Controle" Style="{StaticResource Heading}"/>
+      <Border CornerRadius="10" BorderBrush="{StaticResource Line}" BorderThickness="1" Background="#090909" Margin="0,14,0,10" Padding="3">
+       <UniformGrid Columns="2">
+        <Button x:Name="Observe" Content="Observar" Tag="{StaticResource ieye}" Click="Action" FontSize="13" Padding="3"/>
+        <Button x:Name="Manual" Content="Manual" Tag="{StaticResource ipointer}" Click="Action" FontSize="13" Padding="3"/>
+       </UniformGrid>
+      </Border>
+      <TextBlock x:Name="Hint" FontSize="13" MinHeight="40" Foreground="#BBBBBB" TextWrapping="Wrap"/>
+      <Button x:Name="Agent" Style="{StaticResource Primary}" Margin="0,10,0,0" Click="Action"/>
+      <Separator/>
+      <DockPanel><TextBlock Text="Desempenho" Style="{StaticResource Heading}"/><TextBlock Text="30 s" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/></DockPanel>
+      <UniformGrid Columns="3" Margin="0,15,0,0">
+       <StackPanel><TextBlock Text="FPS" Style="{StaticResource Caption}"/><TextBlock x:Name="Fps" FontSize="19" FontWeight="SemiBold"/></StackPanel>
+<StackPanel><TextBlock Text="Latência" Style="{StaticResource Caption}"/><TextBlock x:Name="Latency" FontSize="19" FontWeight="SemiBold"/></StackPanel>
+<StackPanel><TextBlock Text="Áudio" Style="{StaticResource Caption}"/><TextBlock x:Name="Audio" FontSize="19" FontWeight="SemiBold"/></StackPanel>
+      </UniformGrid>
+      <Viewbox x:Name="Graph" Margin="0,12,0,0">
+       <Canvas Width="254" Height="48"><Path Data="M0,30 L9,24 17,30 25,24 34,27 40,11 48,30 56,27 64,33 73,26 80,28 90,22 101,31 112,27 123,32 131,29 140,6 148,28 155,24 163,31 176,26 186,28 197,21 206,30 216,24 223,12 232,30 244,25 254,28 254,49 0,49" StrokeThickness="0">
+        <Path.Fill><LinearGradientBrush EndPoint="0,1"><GradientStop Color="#66D4AF37"/><GradientStop Color="#00121212" Offset="1"/></LinearGradientBrush></Path.Fill>
+       </Path><Path Data="M0,30 L9,24 17,30 25,24 34,27 40,11 48,30 56,27 64,33 73,26 80,28 90,22 101,31 112,27 123,32 131,29 140,6 148,28 155,24 163,31 176,26 186,28 197,21 206,30 216,24 223,12 232,30 244,25 254,28" Stroke="{StaticResource Gold}" StrokeThickness="1.4"/></Canvas>
+      </Viewbox>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

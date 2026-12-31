@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AceSync</AssemblyName>
+    <RootNamespace>AceSync.Windows</RootNamespace>
+    <Version>0.4.0</Version>
+    <Authors>SrMarquini</Authors>
+    <ApplicationIcon>Assets/AceSync.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AceSync.Core/AceSync.Core.csproj"/>
+    <Resource Include="Assets/*.png;Assets/*.ttf;Assets/*.ico"/>
+    <Content Include="../../design/fonts/*-OFL.txt;../../LICENSE" Link="Licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

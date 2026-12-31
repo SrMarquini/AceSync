@@ -1,0 +1,123 @@
+using AceSync.Core;
+using AceSync.Windows;
+using System.IO;
+using System.Windows.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+internal static class Program
+{
+    private static int passed;
+    private static void Check(bool ok, string label)
+    {
+        if (!ok) throw new InvalidOperationException(label);
+        Console.WriteLine($"OK {++passed} · {label}");
+    }
+
+    [STAThread]
+    private static void Main(string[] args)
+    {
+        long now = 0;
+        var s = new Session(() => now);
+        Check(s.Live && s.Mode == Access.Observe, "Observação");
+        Check(s.Authorize(0) && !s.Authorize(0), "Reserva exclusiva");
+        now = 59999;
+        Check(s.Mode == Access.Agent && s.Remaining == 1, "Último segundo");
+        now++;
+        Check(s.Mode == Access.Observe && s.Expire() && !s.Expire(), "Expiração sem depender do timer");
+        s.Authorize(0);
+        s.SetManual(true);
+        Check(s.Mode == Access.Manual && s.Remaining == 0, "Retomada");
+        s.Authorize(0);
+        s.Rotate();
+        Check(s.Mode == Access.Observe && !s.Authorize(0), "Rotação invalida autorização anterior");
+        s.ToggleRecording();
+        s.Reset(Link.Lost);
+        s.ToggleRecording();
+        Check(!s.Recording && !s.Authorize(s.Revision), "Queda bloqueia comandos");
+        s.Reset(Link.Live,Source.Pixel);
+        Check(s.Resolution == "1080 × 2424" && !s.Landscape && s.Audio, "Troca limpa o estado");
+        for (int i=0; i<110; i++) s.Capture();
+        Check(s.Events.Count == 100, "Histórico limitado");
+
+        var app = new App();
+        app.InitializeComponent();
+        var window = new MainWindow();
+        // Exercise a real, non-activating WPF window without using any connected device.
+        window.Opacity = 0;
+        window.ShowActivated = false;
+        window.ShowInTaskbar = false;
+        window.Show();
+        var root = (Grid)window.Content;
+
+        T Item<T>(string name) where T:FrameworkElement =>
+            (T)LogicalTreeHelper.FindLogicalNode(root,name);
+        void Click(string name) => Item<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        void Frame(int width,int height,string name)
+        {
+            window.Width = width + window.ActualWidth - root.ActualWidth;
+            window.Height = height + window.ActualHeight - root.ActualHeight;
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => {}, DispatcherPriority.ApplicationIdle);
+            var size = new Size(width,height);
+            root.Measure(size);
+            root.Arrange(new Rect(size));
+            root.UpdateLayout();
+            Console.WriteLine($"{name}: {root.DesiredSize} vs {width}x{height}"); Check(root.DesiredSize.Width <= width+1 && root.DesiredSize.Height <= height+1, name);
+            if (args.Length != 1) return;
+            var bitmap = new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
+            bitmap.Render(root);
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            using var file = File.Create(Path.Combine(args[0],name+".png"));
+            encoder.Save(file);
+        }
+        void Choose(string button, string option)
+        {
+            window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () =>
+            {
+                var dialog = window.OwnedWindows.OfType<Window>().Single();
+                var panel = (StackPanel)((ScrollViewer)dialog.Content).Content;
+                panel.Children.OfType<Button>().Single(b => b.Content.ToString() == option)
+                    .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            });
+            Click(button);
+        }
+        Frame(1400,850,"Estudio");
+        Check(Item<Border>("Sidebar").Visibility == Visibility.Visible, "Menu completo");
+        Choose("Agent","Autorizar por 60 s");
+        Click("Expand");
+        Check(Item<Button>("Reclaim").Visibility == Visibility.Visible, "Retomada ampliada");
+        Click("Reclaim");
+        Click("Expand");
+        Check(Item<TextBlock>("Status").Text == "Controle manual", "Retomada na janela");
+        Choose("Settings","Motor indisponível");
+        Check(!Item<Button>("Manual").IsEnabled, "Motor ausente");
+        Choose("Options","Sem dispositivo");
+        Check(Item<TextBlock>("DeviceName").Text == "Nenhum aparelho","Sem dispositivo");
+        Choose("End","iPhone 16");
+        Click("PhoneB");
+        Check(Item<TextBlock>("DeviceName").Text=="Pixel 9", "Pixel");
+        Click("Rotate");
+        Check(Item<TextBlock>("ResolutionValue").Text=="2424 × 1080", "Paisagem");
+        Click("Manual");
+        Click("Sound");
+        Click("Record");
+        Check(Item<TextBlock>("Audio").Text=="Mudo" && Item<TextBlock>("Status").Text.Contains("Gravando"), "Áudio e gravação");
+        Frame(1220,740,"Paisagem");
+        Click("Expand");
+        Check(Item<Border>("Inspector").Visibility==Visibility.Collapsed,"Prévia");
+        Click("Expand");
+        Click("End");
+        Check(!Item<Button>("Agent").IsEnabled && Item<StackPanel>("Empty").Visibility==Visibility.Visible,"Fim da sessão");
+        Frame(1100,650,"Encerrada");
+        Click("End");
+        Check(Item<Button>("Agent").IsEnabled,"Reconexão");
+        Frame(830,550,"Compacta");
+        Check(Item<Border>("Sidebar").Visibility == Visibility.Collapsed,"Modo compacto");
+        window.Close();
+        app.Shutdown();
+    }
+}

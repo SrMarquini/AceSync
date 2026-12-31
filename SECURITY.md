@@ -4,4 +4,4 @@ Relate possíveis vulnerabilidades em privado pelo [canal de segurança do GitHu
 
 Informe a revisão, o impacto e uma reprodução mínima com dados fictícios. Não inclua credenciais, capturas pessoais ou material de pareamento. Teste somente dispositivos e ambientes que você tem autorização para usar.
 
-A versão atual é um contrato de referência offline. Não oferece garantias de isolamento para sessões reais.
+A versão atual contém um simulador offline e testes de contrato. Não oferece garantias de isolamento para sessões reais.

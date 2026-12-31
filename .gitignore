@@ -19,3 +19,4 @@ obj/
 node_modules/
 .vs/
 !design/studio.png
+!src/AceSync.Windows/Assets/*.png

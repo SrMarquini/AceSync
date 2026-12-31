@@ -5,7 +5,9 @@
 [![Testes de contrato](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml/badge.svg)](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-176555)](LICENSE)
 
-O AceSync já tem um **protótipo navegável**. Depois de baixar o projeto, abra [prototype/index.html](prototype/index.html) no navegador. Experimente a troca de aparelho e a retomada do controle. Os dispositivos são simulados. O aplicativo Windows e a integração física estão em planejamento.
+O **AceSync Estúdio 0.4.0** já funciona como aplicativo nativo para Windows em C# e WPF. Os aparelhos, as métricas e as ações de controle são simulados. [Como executar, testar e compilar](docs/04-windows.md).
+
+O [protótipo web](prototype/index.html) permanece disponível para experimentar a interface no navegador.
 
 ![Estúdio AceSync com prévia simulada de um iPhone e painel de controle](design/studio.png)
 
@@ -33,7 +35,7 @@ Os oito testes usam [uma sessão fictícia](contracts/session.json). Não precis
 |---|---|---|
 | 00–02 | [Inventário](docs/00-inventario.md), [produto](docs/01-produto.md), [arquitetura](docs/02-arquitetura.md) e contrato | Disponíveis |
 | 03 | Identidade, Design System e protótipo web | Disponíveis |
-| 04 | Painel nativo Windows e simulador | Próxima entrega proposta |
+| 04 | [Painel nativo Windows e simulador](docs/04-windows.md) | Disponível |
 | 05–08 | Integrações iOS e Android, MCP e automação supervisionada | Planejadas |
 | 09–13 | Projeção reversa, monitor estendido, acesso remoto e distribuição | Em investigação |
 
