@@ -12,3 +12,5 @@
 - Fase 04 · proprietário aprovou a direção visual e solicitou o host nativo. Implementado WPF com .NET 10 e simulador em memória. Distribuição x64 autocontida, sem instalar drivers ou alterar processos terceiros. O protótipo HTML continua independente.
 
 - Ajuste 04.1 · identidade independente AceSync, sem assinatura do portfólio ou guia no painel. Entrada da simulação pelo menu Agentes de IA, retomada contextual. Instalação de integrações permanece em discussão.
+
+31/12/2026 · Implementado adaptador local para a API disponível. Prévia por PNG em observação e controle manual com reserva. Sem tomada automática, sem instalar outro servidor, skill opcional incorporada com confirmação. A API instalada não fornece fluxo de mídia nem inicia captura. Priorizar investigação de vídeo contínuo e áudio em próxima revisão.

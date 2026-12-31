@@ -18,14 +18,18 @@ public partial class MainWindow : Window
     private bool wide;
     private bool compact;
 
-    public MainWindow()
+    public MainWindow() : this(Mirract.Installed) { }
+
+    public MainWindow(bool usePhone)
     {
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         SourceInitialized += (_, _) => DarkCaption(this);
         tick.Tick += (_, _) => RefreshTime();
-        Loaded += (_, _) => { LayoutMode(); Render(); tick.Start(); };
+        Loaded += (_, _) => { LayoutMode(); Render(); tick.Start(); if (usePhone) SwitchSource(true); };
+        Deactivated += (_, _) => { if (physical && !ownDialog) DropControl(); };
+        Closing += FinishWindow;
         Closed += (_, _) => { tick.Stop(); session.Reset(Link.Closed); };
         Render();
     }
@@ -52,6 +56,13 @@ public partial class MainWindow : Window
 
     private void RefreshTime()
     {
+        if (physical)
+        {
+            RenewIfNeeded();
+            if (Environment.TickCount64 >= hideAfter) Toast.Visibility = Visibility.Collapsed;
+            Duration.Text = frameSize == null ? "" : TimeSpan.FromMilliseconds(Environment.TickCount64 - liveStart).ToString(@"hh\:mm\:ss");
+            return;
+        }
         if (session.Expire())
         {
             Render();
@@ -84,9 +95,10 @@ public partial class MainWindow : Window
         Inspector.Width = compact ? 266 : 300;
         Center.Margin = new Thickness(compact ? 14 : 28, 16, compact ? 14 : 28, 20);
         TitleText.FontSize = compact ? 21 : 28;
-        Reclaim.Visibility = ShowIf(wide && session.Mode == Access.Agent);
+        if (physical) Reclaim.Content = "Liberar · F9";
+        Reclaim.Visibility = ShowIf(wide && (physical ? manual != null : session.Mode == Access.Agent));
         IconLabel(Expand,wide ? "close" : "expand",wide ? "Restaurar prévia (Esc)" : "Ampliar prévia (F11)");
-        TitleText.Text = wide ? session.Device.Name : "Espelhamento";
+        TitleText.Text = wide ? (physical ? "iPhone 16" : session.Device.Name) : "Espelhamento";
     }
 
     private void IconLabel(Button b, string icon, string label)
@@ -108,6 +120,21 @@ public partial class MainWindow : Window
 
     private void Render()
     {
+        if (physical) { RenderLive(); return; }
+        Title = "AceSync  ·  Simulação";
+        Audio.FontSize = 19;
+        Record.IsEnabled = true;
+        Badge.Text = "Simulação";
+        SwitchMode.Tag = Glyph("phone");
+        SwitchMode.Content = "iPhone por USB";
+        PhoneB.Visibility = Visibility.Visible;
+        Feed.Visibility = SendText.Visibility = Visibility.Collapsed;
+        GraphRange.Text = "30 s";
+        LatencyLabel.Text = "Latência";
+        Choose.Content = "Escolher dispositivo";
+        IconLabel(Rotate, "rotate", "Girar tela");
+        IconLabel(Shot, "camera", "Simular captura");
+        IconLabel(Settings, "settings", "Cenários de teste");
         bool live = session.Live;
         if (!live) wide = false;
         LayoutMode();
@@ -169,6 +196,7 @@ public partial class MainWindow : Window
 
     private void OnKey(object sender, KeyEventArgs e)
     {
+        if (physical) { PhoneKey(e); return; }
         if (e.IsRepeat) return;
         if ((e.Key == Key.F11 && session.Live) || (e.Key == Key.Escape && wide))
         {
@@ -263,6 +291,13 @@ public partial class MainWindow : Window
     {
         var button = (Button)sender;
         Toast.Visibility = Visibility.Collapsed;
+        if (button == SwitchMode)
+        {
+            if (physical && clip != null && Ask("Finalizar vídeo?", "A gravação da prévia será encerrada antes da troca.", "Finalizar e trocar") == null) return;
+            SwitchSource(!physical);
+            return;
+        }
+        if (physical) { LiveAction(button); return; }
         switch (button.Name)
         {
             case "Settings": case "Options": Scenarios(); break;

@@ -19,6 +19,29 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args is ["--check-mirract"])
+        {
+            using var bridge = new Mirract();
+            var source = LiveRules.Select(bridge.List(default).GetAwaiter().GetResult(),null);
+            Check(source != null, "iPhone 16 USB");
+            Console.WriteLine($"Audio mixer detected={MirractAudio.Muted().HasValue}");
+            var state = bridge.Status(source!.Id,default).GetAwaiter().GetResult();
+            Console.WriteLine($"Online={state.Online} Capturing={state.Capturing} Available={state.Control.Available} Acquired={state.Control.Acquired}");
+            return;
+        }
+        if (args is ["--check-clip",var destination])
+        {
+            var sample = File.ReadAllBytes(Path.Combine(Directory.GetCurrentDirectory(),"design","studio.png"));
+            var recording = new Clip(destination);
+            for (int i = 0; i < 20; i++)
+            {
+                recording.Offer(sample);
+                Thread.Sleep(100);
+            }
+            Check(recording.Finish().WaitAsync(TimeSpan.FromSeconds(12)).GetAwaiter().GetResult(),"Gravação sintética");
+            return;
+        }
+        CheckLive();
         long now = 0;
         var s = new Session(() => now);
         Check(s.Live && s.Mode == Access.Observe, "Observação");
@@ -44,7 +67,7 @@ internal static class Program
 
         var app = new App();
         app.InitializeComponent();
-        var window = new MainWindow();
+        var window = new MainWindow(false);
         // Exercise a real, non-activating WPF window without using any connected device.
         window.Opacity = 0;
         window.ShowActivated = false;
@@ -124,5 +147,38 @@ internal static class Program
         Check(Item<Button>("Agent").Visibility == Visibility.Collapsed, "Reconexão sem autorização");
         window.Close();
         app.Shutdown();
+    }
+    private static void CheckLive()
+    {
+        var frame = new FrameSize(1179,2556,"sample");
+        var flags = new Capabilities(true,true,true,true,true);
+        var phone = new PhoneInfo("test","iPhone17,3","usb",true,true,true,"WirelessDirect",flags,frame);
+        var state = new PhoneState(true,true,new Ownership(true,true,"WirelessDirect"),frame,flags);
+        Check(LiveRules.Select([phone],null)==phone,"Um aparelho compatível");
+        Check(LiveRules.Select([phone,phone with { Id="other" }],null)==null,"Seleção ambígua");
+        Check(LiveRules.Select([phone],"previous")==null,"Sem troca implícita");
+        Check(LiveRules.Select([phone with { Connection="airplay" }],null)==null,"Não substituir USB por AirPlay");
+        Check(LiveRules.CanSend(state,frame,"WirelessDirect",true),"Controle híbrido");
+        Check(!LiveRules.CanSend(state,frame,"WiredDirect",true),"Troca de transporte");
+        Check(!LiveRules.CanSend(state,frame,"WirelessDirect",false),"Janela sem foco");
+        Check(!LiveRules.CanSend(state,frame with {Version="old"},"WirelessDirect",true),"Geometria antiga");
+        Check(!LiveRules.CanSend(state with {Capturing=false},frame,"WirelessDirect",true),"Captura parada");
+        Check(!LiveRules.CanSend(state with {Control=state.Control with {Acquired=false}},frame,"WirelessDirect",true),"Reserva ausente");
+        Check(LiveRules.Map(400,300,800,600,frame)==new Pixel(589,1278),"Centro em retrato");
+        Check(LiveRules.Map(0,300,800,600,frame)==null,"Rejeitar faixa lateral");
+        Check(LiveRules.Map(400,0,800,600,new FrameSize(2556,1179,"2"))==null,"Rejeitar faixa superior");
+        Check(LiveRules.Map(double.NaN,5,800,600,frame)==null,"Coordenada inválida");
+        var tmp=Directory.CreateTempSubdirectory("ace-test-");
+        try
+        {
+            var target = Path.Combine(tmp.FullName,"acesync");
+            CodexSetup.Install(target);
+            var file = Path.Combine(target,"SKILL.md");
+            Check(File.ReadAllText(file).Contains("name: acesync"),"Skill incorporada");
+            File.AppendAllText(file,"local");
+            try { CodexSetup.Install(target); throw new Exception("Sobrescrita indevida"); }
+            catch (IOException) { Check(File.ReadAllText(file).EndsWith("local"),"Skill existente preservada"); }
+        }
+        finally { tmp.Delete(true); }
     }
 }

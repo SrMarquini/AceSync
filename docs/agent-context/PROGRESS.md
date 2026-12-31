@@ -6,3 +6,5 @@ AceSync é o nome oficial. Base pública em GitHub sob MIT, com testes automatiz
 
 Fase 04 · Estúdio 0.4.0 compilado e iniciado em Windows x64. 29 verificações locais do núcleo e WPF, inclusive estados compactos, e oito testes Python. O pacote portátil não é assinado. Hardware real, leitor de tela e transições entre monitores de DPI diferente ainda não homologados. Próxima fase proposta para iOS em observação, sem alterar o ambiente instalado.
 04.1 · AceSync 0.4.1 sem rodapé de portfólio nem acesso ao guia na interface. Agentes de IA conserva a simulação, com retomada contextual. 32 verificações WPF e oito de contrato passaram localmente. Protótipo verificado em Chromium e WebKit. Não alteramos as instalações do MCP ou do Mirract. Fase 05 não iniciada.
+
+31/12/2026 · Fase 05 em homologação parcial. AceSync 0.5.0. Detecção USB, prévia física, entrada WirelessDirect no Notas, troca de reserva com MCP e F9 comprovados. 48 verificações Windows, oito Python e vídeo sintético de 20 quadros. Ver limites, ensaios pendentes e comandos em docs/05-iphone.md. Sem novo driver, servidor ou alteração obrigatória de skill.

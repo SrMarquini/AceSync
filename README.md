@@ -5,7 +5,9 @@
 [![Testes de contrato](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml/badge.svg)](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-176555)](LICENSE)
 
-O **AceSync Estúdio 0.4.1** já funciona como aplicativo nativo para Windows em C# e WPF. Os aparelhos, as métricas e as ações de controle são simulados. [Como executar, testar e compilar](docs/04-windows.md).
+O **AceSync Estúdio 0.5.0** é um cliente Windows x64 com prévia real do iPhone 16 por USB e modo de simulação offline. Para o aparelho físico, inicie o espelhamento no Mirract com a API local habilitada. O controle manual exige uma rota de entrada já preparada. A prévia PNG tem alvo de até 12 FPS e a gravação local é silenciosa.
+
+[Guia do iPhone e integração com agentes](docs/05-iphone.md) · [Compilar para Windows](docs/04-windows.md) · [Skill opcional](integrations/codex/acesync/SKILL.md)
 
 O [protótipo web](prototype/index.html) permanece disponível para experimentar a interface no navegador.
 
@@ -36,7 +38,8 @@ Os oito testes usam [uma sessão fictícia](contracts/session.json). Não precis
 | 00–02 | [Inventário](docs/00-inventario.md), [produto](docs/01-produto.md), [arquitetura](docs/02-arquitetura.md) e contrato | Disponíveis |
 | 03 | Identidade, Design System e protótipo web | Disponíveis |
 | 04 | [Painel nativo Windows e simulador](docs/04-windows.md) | Disponível |
-| 05–08 | Integrações iOS e Android, MCP e automação supervisionada | Planejadas |
+| 05 | [Adaptador iPhone 16 e convivência com o MCP](docs/05-iphone.md) | Prévia com testes físicos parciais |
+| 06–08 | Android, MCP unificado e automação supervisionada | Planejadas |
 | 09–13 | Projeção reversa, monitor estendido, acesso remoto e distribuição | Em investigação |
 
 ## Como contribuir

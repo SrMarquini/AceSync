@@ -1,0 +1,4 @@
+interface:
+  display_name: "AceSync"
+  short_description: "Confira a sessão e coordene o controle do iPhone"
+  default_prompt: "Use $acesync para verificar o iPhone no Estúdio e realizar apenas o teste autorizado."

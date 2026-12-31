@@ -7,8 +7,9 @@
    <DockPanel>
     <Image Source="Assets/acesync.png" Width="145" Height="40" HorizontalAlignment="Left" AutomationProperties.Name="AceSync"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button x:Name="SwitchMode" Content="iPhone por USB" Tag="{StaticResource iphone}" Click="Action" Margin="0,0,8,0"/>
      <Border BorderBrush="#514429" BorderThickness="1" Background="#241F14" CornerRadius="15" Padding="12,4" VerticalAlignment="Center" Margin="0,0,14,0">
-      <TextBlock Text="Simulação" Foreground="{StaticResource Light}" FontSize="12"/>
+      <TextBlock x:Name="Badge" Text="Simulação" Foreground="{StaticResource Light}" FontSize="12"/>
      </Border>
      <Button x:Name="Help" Tag="{StaticResource ihelp}" ToolTip="Ajuda" AutomationProperties.Name="Ajuda" Click="Action"/>
      <Button x:Name="Settings" Tag="{StaticResource isettings}" ToolTip="Cenários de teste" AutomationProperties.Name="Cenários de teste" Click="Action"/>
@@ -63,6 +64,9 @@
         <DrawingBrush.Drawing><GeometryDrawing Brush="#21FFFFFF"><GeometryDrawing.Geometry><EllipseGeometry Center="9,9" RadiusX=".8" RadiusY=".8"/></GeometryDrawing.Geometry></GeometryDrawing></DrawingBrush.Drawing>
        </DrawingBrush>
       </Border.Background></Border>
+      <Image x:Name="Feed" Visibility="Collapsed" Margin="26,36,26,86" Stretch="Uniform"
+             Focusable="True" AutomationProperties.Name="Tela do iPhone" RenderOptions.BitmapScalingMode="HighQuality"
+             MouseLeftButtonDown="TouchStart" MouseLeftButtonUp="TouchEnd" MouseWheel="ScrollPhone" LostMouseCapture="DropGesture"/>
       <Viewbox x:Name="Preview" Margin="24,32,24,88">
        <Grid x:Name="Phone" Width="258" Height="548">
         <Border CornerRadius="43" Padding="3">
@@ -134,12 +138,13 @@
        </UniformGrid>
       </Border>
       <TextBlock x:Name="Hint" FontSize="13" MinHeight="40" Foreground="#BBBBBB" TextWrapping="Wrap"/>
+      <Button x:Name="SendText" Visibility="Collapsed" Content="Inserir texto…" Margin="0,8,0,0" Click="Action" BorderBrush="{StaticResource Line}"/>
       <Button x:Name="Agent" Style="{StaticResource Primary}" Margin="0,10,0,0" Click="Action"/>
       <Separator/>
-      <DockPanel><TextBlock Text="Desempenho" Style="{StaticResource Heading}"/><TextBlock Text="30 s" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/></DockPanel>
+      <DockPanel><TextBlock Text="Desempenho" Style="{StaticResource Heading}"/><TextBlock x:Name="GraphRange" Text="30 s" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/></DockPanel>
       <UniformGrid Columns="3" Margin="0,15,0,0">
        <StackPanel><TextBlock Text="FPS" Style="{StaticResource Caption}"/><TextBlock x:Name="Fps" FontSize="19" FontWeight="SemiBold"/></StackPanel>
-<StackPanel><TextBlock Text="Latência" Style="{StaticResource Caption}"/><TextBlock x:Name="Latency" FontSize="19" FontWeight="SemiBold"/></StackPanel>
+<StackPanel><TextBlock x:Name="LatencyLabel" Text="Latência" Style="{StaticResource Caption}"/><TextBlock x:Name="Latency" FontSize="19" FontWeight="SemiBold"/></StackPanel>
 <StackPanel><TextBlock Text="Áudio" Style="{StaticResource Caption}"/><TextBlock x:Name="Audio" FontSize="19" FontWeight="SemiBold"/></StackPanel>
       </UniformGrid>
       <Viewbox x:Name="Graph" Margin="0,12,0,0">

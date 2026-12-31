@@ -16,3 +16,7 @@ Inventário técnico preliminar de 31/12/2026. A fase 03 acrescentou o protótip
 - Se distribuir uma adaptação do Mirract, planejar desde o início as obrigações GPL aplicáveis, entrega do código correspondente e avisos. Avaliar cada componente adicional.
 - Para produto independente, documentar interfaces e origem de cada implementação. Separar processos é uma escolha de engenharia. Por si só não decide a classificação jurídica, que depende inclusive da forma de integração. [FAQ da GNU](https://www.gnu.org/licenses/gpl-faq.html#MereAggregation).
 - A licença MIT cobre os arquivos originais do AceSync. A distribuição de componentes externos permanece em avaliação. Antes de empacotar, revisar o inventário por versão, eventuais mudanças, marcas, direitos de distribuição, licenças de terceiros e dados tratados com apoio especializado.
+
+## Fase 05
+
+O pacote Windows usa NAudio.Wasapi 2.2.1 e NAudio.Core para o mixer, com [aviso MIT](../src/AceSync.Windows/Assets/NAudio-LICENSE.txt). O Mirract e seu FFmpeg são programas externos e não integram a distribuição. O adaptador usa o contrato HTTP. Nenhum código do SDK Python é embarcado.
