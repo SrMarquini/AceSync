@@ -5,3 +5,5 @@ Projeto Windows independente. Nome definitivo AceSync. Projeto aberto sob licen�
 Manter separação do ambiente anterior. Não incluir configurações reais, artefatos de mídia, segredos ou software de terceiros. Repositório canônico em https://github.com/SrMarquini/AceSync. Preservar mudanças ao retomar.
 
 Fase 05 · [Guia real](../05-iphone.md). Mirract externo, API local, alvo USB iPhone17,3. Testes WPF sempre iniciam em simulação, salvo diagnóstico explícito. Manter o servidor MCP e iphone-testing independentes.
+
+05E · 0.5.1. Ver docs/05e-video.md. WGC/D3D11 em observação, PNG em controle manual e gravação. Testes com alvo net10.0-windows10.0.26100.0 e mínimo 19041.

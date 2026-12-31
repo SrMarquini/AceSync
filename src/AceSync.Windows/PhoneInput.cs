@@ -28,6 +28,7 @@ public partial class MainWindow
         int epoch = generation;
         var ct = watch.Token;
         taking = true;
+        StopFast();
         RenderLive();
         try
         {
@@ -138,7 +139,7 @@ public partial class MainWindow
 
     private void TouchStart(object sender, MouseButtonEventArgs e)
     {
-        if (manual == null) { Notify("Selecione Manual para interagir."); return; }
+        if (manual == null || Feed.Source == null) { Notify("Selecione Manual para interagir."); return; }
         if (At(e) is not Pixel p) return;
         Feed.Focus();
         if (Feed.CaptureMouse()) pressed = (p,Environment.TickCount64);

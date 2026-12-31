@@ -1,5 +1,7 @@
 # AceSync Estúdio 0.5.0 · iPhone 16 por USB
 
+> A partir da [versão 0.5.1](05e-video.md), a observação tenta a prévia direta por GPU. As instruções de PNG abaixo continuam válidas para o modo de compatibilidade.
+
 ## Primeira sessão
 
 1. No Windows x64, use o Mirract já configurado para o seu usuário. A referência testada foi a prévia 1.8.6-pre3 instalada em %LOCALAPPDATA%\Programs\Mirract. O programa e os drivers são externos ao pacote.

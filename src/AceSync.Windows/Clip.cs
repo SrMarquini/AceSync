@@ -53,8 +53,8 @@ public partial class MainWindow
         if (File.Exists(save.FileName)) { Notify("Escolha um nome novo. Nenhum vídeo foi substituído."); return; }
         try
         {
+            StopFast();
             clip = new Clip(save.FileName);
-            clip.Offer(lastFrame.Bytes);
             Journal("Gravação da prévia sem áudio iniciada");
             RenderLive();
         }

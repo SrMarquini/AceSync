@@ -14,3 +14,5 @@
 - Ajuste 04.1 · identidade independente AceSync, sem assinatura do portfólio ou guia no painel. Entrada da simulação pelo menu Agentes de IA, retomada contextual. Instalação de integrações permanece em discussão.
 
 31/12/2026 · Implementado adaptador local para a API disponível. Prévia por PNG em observação e controle manual com reserva. Sem tomada automática, sem instalar outro servidor, skill opcional incorporada com confirmação. A API instalada não fornece fluxo de mídia nem inicia captura. Priorizar investigação de vídeo contínuo e áudio em próxima revisão.
+
+31/12/2026 · 05E. Preferir recorte de janela Mirract com validação de origem e geometria. Manter PNG para entrada precisa, captura, gravação e indisponibilidade. Áudio permanece no Mirract. Atraso de vídeo opcional, zero por padrão. Não alterar MCP ou driver.

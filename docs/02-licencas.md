@@ -20,3 +20,5 @@ Inventário técnico preliminar de 31/12/2026. A fase 03 acrescentou o protótip
 ## Fase 05
 
 O pacote Windows usa NAudio.Wasapi 2.2.1 e NAudio.Core para o mixer, com [aviso MIT](../src/AceSync.Windows/Assets/NAudio-LICENSE.txt). O Mirract e seu FFmpeg são programas externos e não integram a distribuição. O adaptador usa o contrato HTTP. Nenhum código do SDK Python é embarcado.
+
+05E · Vortice.Direct3D11, DirectX e DXGI 3.9.0, Vortice.Mathematics 2.1.0 e SharpGen.Runtime / COM 2.4.2-beta. Avisos MIT em src/AceSync.Windows/Assets e no pacote. O Windows fornece a API de captura.

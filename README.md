@@ -5,7 +5,7 @@
 [![Testes de contrato](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml/badge.svg)](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-176555)](LICENSE)
 
-O **AceSync Estúdio 0.5.0** é um cliente Windows x64 com prévia real do iPhone 16 por USB e modo de simulação offline. Para o aparelho físico, inicie o espelhamento no Mirract com a API local habilitada. O controle manual exige uma rota de entrada já preparada. A prévia PNG tem alvo de até 12 FPS e a gravação local é silenciosa.
+O **AceSync Estúdio 0.5.1** é um cliente Windows x64 com prévia real do iPhone 16 por USB e modo de simulação offline. Para o aparelho físico, inicie o espelhamento no Mirract com a API local habilitada. O controle manual exige uma rota de entrada já preparada. Em observação, a prévia direta por GPU se aproximou de 60 FPS entregues no ensaio local. O controle manual e a gravação silenciosa usam a rota PNG. [Configuração, métricas e ajuste de áudio](docs/05e-video.md).
 
 [Guia do iPhone e integração com agentes](docs/05-iphone.md) · [Compilar para Windows](docs/04-windows.md) · [Skill opcional](integrations/codex/acesync/SKILL.md)
 
@@ -39,6 +39,7 @@ Os oito testes usam [uma sessão fictícia](contracts/session.json). Não precis
 | 03 | Identidade, Design System e protótipo web | Disponíveis |
 | 04 | [Painel nativo Windows e simulador](docs/04-windows.md) | Disponível |
 | 05 | [Adaptador iPhone 16 e convivência com o MCP](docs/05-iphone.md) | Prévia com testes físicos parciais |
+| 05E | [Prévia direta por GPU com retorno automático a PNG](docs/05e-video.md) | Ensaio físico parcial |
 | 06–08 | Android, MCP unificado e automação supervisionada | Planejadas |
 | 09–13 | Projeção reversa, monitor estendido, acesso remoto e distribuição | Em investigação |
 

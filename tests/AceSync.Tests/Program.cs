@@ -19,6 +19,8 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args is ["--preview-probe",var count,var delay]) { PreviewProbe.Run(Math.Clamp(int.Parse(count),3,60),int.Parse(delay)); return; }
+        if (args is ["--preview-probe",var duration]) { PreviewProbe.Run(Math.Clamp(int.Parse(duration),3,60)); return; }
         if (args is ["--check-mirract"])
         {
             using var bridge = new Mirract();
@@ -41,6 +43,7 @@ internal static class Program
             Check(recording.Finish().WaitAsync(TimeSpan.FromSeconds(12)).GetAwaiter().GetResult(),"Gravação sintética");
             return;
         }
+        CheckDelay();
         CheckLive();
         long now = 0;
         var s = new Session(() => now);
@@ -148,6 +151,28 @@ internal static class Program
         window.Close();
         app.Shutdown();
     }
+    private static void CheckDelay()
+    {
+        var queue=new VideoDelay(50);
+        byte[] sample=[1,2,3];
+        Check(queue.QueueFrame(sample,0),"Quadro aceito");
+        sample[0]=2;
+        int result=0;
+        queue.PresentDue(49,b=>result=b[0]);
+        Check(result==0,"Sem apresentação adiantada");
+        queue.PresentDue(50,b=>result=b[0]);
+        Check(result==1,"Cópia independente");
+        queue.QueueFrame(sample,55);
+        sample[0]=3;
+        queue.QueueFrame(sample,60);
+        int calls=0;
+        queue.PresentDue(110,b=>{calls++;result=b[0];});
+        Check(calls==1 && result==3 && queue.Count==0,"Descartar quadros atrasados");
+        for(int i=0;i<100;i++) queue.QueueFrame(sample,120);
+        Check(queue.Count==20,"Fila limitada");
+        Check(!new VideoDelay(0).QueueFrame(sample,0),"Sem fila por padrão");
+    }
+
     private static void CheckLive()
     {
         var frame = new FrameSize(1179,2556,"sample");

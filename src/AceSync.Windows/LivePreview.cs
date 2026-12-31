@@ -61,6 +61,7 @@ public partial class MainWindow
 
     private void ResetPicture()
     {
+        StopFast();
         DropControl();
         if (clip != null) _ = FinishClip();
         lastFrame = null;
@@ -106,6 +107,8 @@ public partial class MainWindow
                 {
                     var list = await adapter.List(ct);
                     ct.ThrowIfCancellationRequested();
+                    singleCapture = list.Count(p => p.Capturing) == 1;
+                    if (!singleCapture) StopFast();
                     var device = LiveRules.Select(list,selectedId);
                     if (device == null)
                     {
@@ -141,6 +144,11 @@ public partial class MainWindow
                     RenderLive();
                 }
                 if (selectedId == null || state == null || paused) continue;
+                if (DirectActive())
+                {
+                    await Task.Delay(70,ct);
+                    continue;
+                }
                 var stamp = Environment.TickCount64;
                 var shot = await adapter.Screenshot(selectedId,ct);
                 var bmp = await Task.Run(() => Decode(shot.Bytes),ct);
@@ -229,10 +237,11 @@ public partial class MainWindow
         InputIcon.Visibility = ShowIf(route is "WirelessDirect" or "WiredDirect");
         InputIcon.Data = Glyph(route == "WirelessDirect" ? "wifi" : "usb");
         InputValue.Text = route switch { "WirelessDirect" => "Wi-Fi", "WiredDirect" => "USB-C", _ => route ?? "—" };
+        ResolutionValue.ToolTip = "Resolução da fonte USB. O modo GPU usa a resolução da janela do Mirract.";
         ResolutionValue.Text = live ? $"{frameSize!.Width} × {frameSize.Height}" : "—";
         BatteryValue.Text = "—";
-        GraphRange.Text = "PRÉVIA";
-        LatencyLabel.Text = "PNG · ms";
+        GraphRange.Text = accelerated == null ? "PNG" : VideoLabel;
+        LatencyLabel.Text = accelerated == null ? "PNG · ms" : "Cópia · ms";
         if (!live) Fps.Text = Latency.Text = "—";
         Audio.Text = live ? muted switch { true => "Mudo", false => "Ativo", _ => "Mirract" } : "—";
         Audio.FontSize = 15;
@@ -282,11 +291,19 @@ public partial class MainWindow
         switch (b.Name)
         {
             case "Help":
-                Ask("iPhone por USB", "O Mirract fornece a imagem e reproduz o som. A prévia usa capturas PNG de até 12 FPS. PNG · ms mede o tempo de obter e decodificar um quadro. Para vídeo fluido e gravação com áudio, use o Mirract.\n\nManual reserva o controle. Clique na imagem para focar, arraste para deslizar e use a roda para rolar. F9 libera o controle. F11 amplia. Encerrar fecha só a prévia.");
+                Ask("iPhone por USB", "O Mirract fornece a imagem e reproduz o som. Em observação, a prévia usa a área visível da janela do Mirract. Mantenha-a aberta e não minimizada. Cópia · ms mede a transferência local, não o atraso total. Controle manual e gravação usam PNG. Para gravar com áudio, use o Mirract.\n\nManual reserva o controle. Clique na imagem para focar, arraste para deslizar e use a roda para rolar. F9 libera o controle. F11 amplia. Encerrar fecha só a prévia.");
                 break;
             case "Devices": case "Add": case "PhoneA": case "Options": case "Settings":
                 var option = Ask("iPhone 16 por USB","A reconexão não concede controle. O simulador funciona sem aparelho.",
-                    "Abrir Mirract","Agentes de IA","Atividade","Simulação");
+                    preferFast ? "Usar apenas PNG" : "Ativar prévia direta", "Sincronismo de áudio", "Abrir Mirract","Agentes de IA","Atividade","Simulação");
+                if (option is "Usar apenas PNG" or "Ativar prévia direta")
+                {
+                    preferFast = option == "Ativar prévia direta";
+                    if (!preferFast) StopFast();
+                    retryAfter = 0;
+                    Notify(preferFast ? "Prévia direta preferida" : "Modo PNG");
+                }
+                if (option == "Sincronismo de áudio") ChooseDelay();
                 if (option == "Simulação") SwitchSource(false);
                 if (option == "Abrir Mirract") OpenBridge();
                 if (option == "Agentes de IA") AgentInfo();
@@ -313,16 +330,16 @@ public partial class MainWindow
                 Notify(muted switch { true => "Mirract silenciado", false => "Áudio do Mirract ativo", _ => "Saída indisponível" });
                 break;
             case "Rotate": Notify("Gire o iPhone. A orientação acompanha a captura."); break;
-            case "Shot": SaveFrame(); break;
+            case "Shot": await SaveFrame(); break;
             case "Record": if (clip != null) await FinishClip(); else StartClip(); break;
             case "SendText": PasteDialog(); break;
             case "Studio": Feed.Focus(); break;
         }
     }
 
-    private void SaveFrame()
+    private async Task SaveFrame()
     {
-        var frame = lastFrame;
+        var frame = await NativeFrame();
         if (frame == null) return;
         var save = new SaveFileDialog {FileName=$"AceSync-{DateTime.Now:yyyyMMdd-HHmmss}.png",Filter="PNG|*.png"};
         if (save.ShowDialog(this) != true) return;
@@ -353,6 +370,7 @@ public partial class MainWindow
         e.Cancel = true;
         if (!IsEnabled) return;
         IsEnabled = false;
+        StopFast();
         tick.Stop();
         watch?.Cancel();
         await ReleaseManual();
