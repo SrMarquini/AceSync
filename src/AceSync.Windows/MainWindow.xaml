@@ -1,7 +1,7 @@
 <Window x:Class="AceSync.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="AceSync  ·  Estúdio" Style="{StaticResource Shell}" Width="1360" Height="860" MinWidth="720" MinHeight="520"
- WindowStartupLocation="CenterScreen" PreviewKeyDown="OnKey" SizeChanged="ResizePanels">
- <Grid x:Name="Root" Background="{StaticResource Ink}" RenderOptions.BitmapScalingMode="HighQuality">
+ WindowStartupLocation="CenterScreen" PreviewKeyDown="OnKey" >
+ <Grid x:Name="Root" SizeChanged="ResizePanels" Background="{StaticResource Ink}" RenderOptions.BitmapScalingMode="HighQuality">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
   <Border x:Name="Header" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,10">
    <DockPanel>

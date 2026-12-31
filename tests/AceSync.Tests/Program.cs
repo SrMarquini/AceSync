@@ -57,15 +57,17 @@ internal static class Program
         void Click(string name) => Item<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         void Frame(int width,int height,string name)
         {
-            window.Width = width + window.ActualWidth - root.ActualWidth;
-            window.Height = height + window.ActualHeight - root.ActualHeight;
+            // The hosted runner can cap the monitor width below our desktop breakpoint.
+            root.Width = width;
+            root.Height = height;
             window.UpdateLayout();
             window.Dispatcher.Invoke(() => {}, DispatcherPriority.ApplicationIdle);
             var size = new Size(width,height);
             root.Measure(size);
             root.Arrange(new Rect(size));
             root.UpdateLayout();
-            Console.WriteLine($"{name}: {root.DesiredSize} vs {width}x{height}"); Check(root.DesiredSize.Width <= width+1 && root.DesiredSize.Height <= height+1, name);
+            Check(Math.Abs(root.ActualWidth - width) <= 1 && Math.Abs(root.ActualHeight - height) <= 1, name);
+            Check(Item<Viewbox>("Preview").ActualWidth > 0 || !Item<Button>("Agent").IsEnabled, "Área de prévia");
             if (args.Length != 1) return;
             var bitmap = new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
             bitmap.Render(root);

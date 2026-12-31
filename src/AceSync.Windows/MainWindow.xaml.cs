@@ -73,14 +73,14 @@ public partial class MainWindow : Window
 
     private void LayoutMode()
     {
-        compact = (ActualWidth > 0 ? ActualWidth : Width) < 1080;
-        bool shortWindow = ActualHeight < 720;
+        compact = (Root.ActualWidth > 0 ? Root.ActualWidth : Width) < 1080;
+        bool shortWindow = Root.ActualHeight < 720;
         Identity.Margin = shortWindow ? new Thickness(0,4,0,6) : new Thickness(0,16,0,18);
         Mini.Height = shortWindow ? 44 : 64;
         Mini.Width = shortWindow ? 22 : 33;
         ControlDivider.Margin = new Thickness(0, shortWindow ? 8 : 20, 0, shortWindow ? 8 : 20);
         Sidebar.Visibility = ShowIf(!wide && !compact);
-        BrandFooter.Visibility = ShowIf(ActualHeight >= 680);
+        BrandFooter.Visibility = ShowIf(Root.ActualHeight >= 680);
         Inspector.Visibility = ShowIf(!wide);
         Inspector.Width = compact ? 266 : 300;
         Center.Margin = new Thickness(compact ? 14 : 28, 16, compact ? 14 : 28, 20);
