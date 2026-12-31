@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AceSync · Estúdio</title>
+    <link rel="icon" href="../design/icon.svg" />
+    <link rel="stylesheet" href="../design/tokens.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <a
+        class="brand"
+        href="../design/index.html"
+        aria-label="AceSync · Identidade visual"
+        ><img src="../design/ace.svg" alt="" /><b>Ace<span>Sync</span></b></a
+      >
+      <div class="right">
+        <span class="demo">Simulação</span
+        ><button
+          data-action="help"
+          data-icon="help"
+          title="Ajuda"
+          aria-label="Ajuda"
+        ></button
+        ><button
+          data-action="settings"
+          data-icon="settings"
+          title="Ajustes"
+          aria-label="Ajustes"
+        ></button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="label">Espaço de trabalho</div>
+        <nav>
+          <button data-action="studio" data-icon="screen" aria-current="page">
+            Espelhamento</button
+          ><button data-action="devices" data-icon="devices">
+            Dispositivos</button
+          ><button data-action="agents" data-icon="bot">Agentes de IA</button
+          ><button data-action="history" data-icon="clock">Atividade</button>
+        </nav>
+        <div class="sidehead">
+          <span class="label">Dispositivos</span
+          ><button
+            data-icon="plus"
+            aria-label="Adicionar dispositivo simulado"
+            data-action="devices"
+          ></button>
+        </div>
+        <div id="devices"></div>
+        <footer>
+          <a href="../design/index.html" data-icon="palette">Design System</a>
+          <div class="author">
+            <img src="../design/ace.svg" alt="" /> CodeAce <small>v0.3</small>
+          </div>
+        </footer>
+      </aside>
+      <main>
+        <div class="title">
+          <div>
+            <h1>Espelhamento</h1>
+            <div class="subtitle">
+              <span id="status" aria-live="polite"></span
+              ><span id="duration"></span>
+            </div>
+          </div>
+          <button class="btn" id="end" data-action="toggle"></button>
+        </div>
+        <section class="stage" aria-label="Prévia de tela simulada">
+          <div class="overlay">
+            <span id="transport"></span
+            ><button
+              data-action="expand"
+              data-icon="expand"
+              title="Ampliar prévia"
+              aria-label="Ampliar prévia"
+              id="expand"
+            ></button>
+          </div>
+          <div id="phone">
+            <div class="glass">
+              <div class="island"></div>
+              <div class="signal">▴▴▴ ▰</div>
+              <div class="date">Terça-feira, 9 de junho</div>
+              <div class="time">09:41</div>
+              <img class="seal" src="../design/ace.svg" alt="" />
+              <div class="base">
+                <i data-icon="flash"></i><i data-icon="camera"></i>
+              </div>
+            </div>
+          </div>
+          <div id="empty" hidden>
+            <span data-icon="devices"></span>
+            <h2></h2>
+            <p></p>
+            <button class="btn primary" data-action="devices">
+              Escolher dispositivo
+            </button>
+          </div>
+          <div class="dock">
+            <button data-action="audio" id="audio"></button
+            ><button
+              data-action="rotate"
+              data-icon="rotate"
+              title="Girar tela"
+              aria-label="Girar tela"
+            ></button
+            ><button
+              data-action="snapshot"
+              data-icon="camera"
+              title="Simular captura"
+              aria-label="Simular captura"
+            ></button
+            ><em></em><button data-action="record" id="record"></button>
+          </div>
+        </section>
+      </main>
+      <aside class="inspector">
+        <div class="row">
+          <h2>Sessão</h2>
+          <button
+            data-icon="more"
+            data-action="options"
+            aria-label="Opções de sessão"
+          ></button>
+        </div>
+        <div class="identity">
+          <div id="mini"></div>
+          <div><strong id="device"></strong><small id="platform"></small></div>
+        </div>
+        <div id="info"></div>
+        <section>
+          <h3>Controle</h3>
+          <div id="modes">
+            <button data-action="view" data-icon="eye">Observar</button
+            ><button data-action="manual" data-icon="pointer">Manual</button>
+          </div>
+          <p id="hint"></p>
+          <button class="btn primary" id="agent" data-action="agents"></button>
+        </section>
+        <section class="metrics">
+          <div class="row">
+            <h3>Desempenho</h3>
+            <span class="label">30 s</span>
+          </div>
+          <div id="numbers"></div>
+          <svg
+            id="graph"
+            viewBox="0 0 260 50"
+            role="img"
+            aria-label="Latência simulada nos últimos 30 segundos"
+          ></svg>
+        </section>
+      </aside>
+    </div>
+    <dialog aria-labelledby="dt">
+      <div class="row">
+        <h2 id="dt"></h2>
+        <button
+          data-action="close"
+          data-icon="close"
+          aria-label="Fechar"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="studio.js"></script>
+  </body>
+</html>

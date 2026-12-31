@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AceSync · Design System</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="guide.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="acesync.svg" alt="AceSync" /><a
+          class="btn"
+          href="../prototype/index.html"
+          >Abrir estúdio ↗</a
+        >
+      </header>
+      <section class="hero">
+        <div>
+          <label>CODEACE &nbsp; / &nbsp; IDENTIDADE 03</label>
+          <h1>O ás de espadas<br />em <span>dois sentidos.</span></h1>
+          <p>
+            O contorno guarda a referência à mágica. No centro, duas setas
+            representam a tela que chega e o comando que volta.
+          </p>
+          <a class="btn primary" download href="acesync.svg"
+            >Baixar logotipo ↓</a
+          >
+        </div>
+        <div class="cards" aria-hidden="true">
+          <div class="card back"></div>
+          <div class="card front">
+            <b>A<small>♠</small></b
+            ><img src="ace.svg" alt="" /><b>A<small>♠</small></b>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="intro">
+          <h2>Assinaturas</h2>
+          <p>
+            Escolha o fundo e baixe a versão vetorial. Preserve um espaço livre
+            de um quarto da altura do símbolo.
+          </p>
+        </div>
+        <div class="variants">
+          <a download href="acesync.svg"
+            ><img src="acesync.svg" alt="AceSync em fundo escuro" /><small
+              >Principal ↓</small
+            ></a
+          ><a class="paper" download href="acesync-light.svg"
+            ><img src="acesync-light.svg" alt="AceSync em fundo claro" /><small
+              >Fundo claro ↓</small
+            ></a
+          ><a class="gold" download href="ace-mono.svg"
+            ><img src="ace-mono.svg" alt="Símbolo preto" /><small
+              >Monocromático ↓</small
+            ></a
+          ><a download href="icon.svg"
+            ><img src="icon.svg" alt="Ícone de aplicativo" /><small
+              >Aplicativo ↓</small
+            ></a
+          >
+        </div>
+      </section>
+      <section>
+        <div class="intro">
+          <h2>Paleta</h2>
+          <p>
+            O dourado destaca a ação principal. Verde e coral comunicam o estado
+            da sessão junto a uma legenda.
+          </p>
+        </div>
+        <div id="colors"></div>
+        <p id="feedback" role="status">
+          Selecione uma cor para copiar o código hexadecimal.
+        </p>
+      </section>
+      <section>
+        <div class="intro">
+          <h2>Tipografia</h2>
+          <p>
+            Kanit assina a marca. Space Grotesk organiza títulos, controles e
+            leituras. Use algarismos tabulares para tempos e métricas.
+          </p>
+        </div>
+        <div class="type">
+          <strong>AceSync</strong><small>Kanit Medium · 500</small>
+        </div>
+        <div class="type">
+          <h1>Espelhamento</h1>
+          <small>Space Grotesk · 600</small>
+        </div>
+        <div class="type">
+          <p>Você controla o iPhone pelo teclado.</p>
+          <small>Space Grotesk · 400</small>
+        </div>
+        <div class="type">
+          <code>00:18:26 &nbsp; 60 FPS</code><small>Consolas · 400</small>
+        </div>
+      </section>
+      <section>
+        <div class="intro">
+          <h2>Controles</h2>
+          <p>
+            Experimente os estados do botão. O foco de teclado usa o dourado
+            claro. As ações desta página são simuladas.
+          </p>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="test">Autorizar agente</button
+          ><button class="btn" id="finish">Encerrar</button
+          ><button class="btn" disabled>Indisponível</button
+          ><output id="state">Observação</output>
+        </div>
+      </section>
+      <section>
+        <div class="intro">
+          <h2>Escala e forma</h2>
+          <p>
+            Espaçamentos em múltiplos de 4 px. Raios de 8 px para ações, 12 px
+            para grupos e 18 px para a prévia.
+          </p>
+        </div>
+        <div id="steps"></div>
+      </section>
+      <footer>
+        AceSync · CodeAce
+        <a href="../prototype/index.html">Voltar ao estúdio →</a>
+      </footer>
+    </main>
+    <script>
+      const el = (s) => document.querySelector(s);
+      for (const [t, name] of Object.entries({
+        ink: "Fosco",
+        soft: "Superfície",
+        gold: "Ouro",
+        bright: "Luz",
+        bronze: "Bronze",
+        text: "Texto",
+        muted: "Secundário",
+        live: "Conectado",
+        stop: "Gravação",
+      })) {
+        const hex = getComputedStyle(document.documentElement)
+          .getPropertyValue("--" + t)
+          .trim()
+          .toUpperCase();
+        const b = document.createElement("button");
+        b.innerHTML =
+          '<i style="background:' +
+          hex +
+          '"></i>' +
+          name +
+          "<small>" +
+          hex +
+          "</small>";
+        b.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(hex);
+            el("#feedback").textContent = hex + " copiado.";
+          } catch {
+            el("#feedback").textContent = "Copie o código " + hex;
+          }
+        };
+        el("#colors").append(b);
+      }
+      for (const n of [4, 8, 12, 16, 20, 24, 32, 40, 48])
+        el("#steps").insertAdjacentHTML(
+          "beforeend",
+          '<div><i style="height:' + n + 'px"></i>' + n + "</div>",
+        );
+      el("#test").onclick = () => {
+        const on = el("#test").textContent.startsWith("Autorizar");
+        el("#state").textContent = on ? "Agente ativo" : "Controle manual";
+        el("#test").textContent = on ? "Retomar controle" : "Autorizar agente";
+      };
+      el("#finish").onclick = () => {
+        el("#state").textContent = "Sessão encerrada";
+        el("#test").textContent = "Autorizar agente";
+      };
+    </script>
+  </body>
+</html>

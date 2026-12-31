@@ -18,3 +18,4 @@ bin/
 obj/
 node_modules/
 .vs/
+!design/studio.png

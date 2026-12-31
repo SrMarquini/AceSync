@@ -1,6 +1,6 @@
 # 02 · Dependências e distribuição
 
-Inventário técnico preliminar de 31/12/2026. O repositório contém documentação, cenários e testes originais. Nenhum destes motores foi incorporado.
+Inventário técnico preliminar de 31/12/2026. A fase 03 acrescentou o protótipo e as fontes Kanit e Space Grotesk, distribuídas com os avisos SIL OFL em design/fonts/. Nenhum destes motores foi incorporado.
 
 | Item | Evidência | Decisão para o protótipo |
 |---|---|---|

@@ -1,0 +1,140 @@
+@font-face {
+  font-family: Space;
+  src: url(fonts/space.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Kanit;
+  src: url(fonts/kanit.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0f0f0f;
+  --panel: #151515;
+  --soft: #1a1a1a;
+  --line: #2a2a2a;
+  --edge: #393939;
+  --gold: #d4af37;
+  --bright: #e4c96f;
+  --bronze: #a3821e;
+  --wash: #2a2518;
+  --white: #f7f6f2;
+  --text: #e0e0e0;
+  --muted: #9a9a9a;
+  --live: #76dab0;
+  --stop: #ff9891;
+  --display: Kanit, "Segoe UI", sans-serif;
+  --body: Space, "Segoe UI", sans-serif;
+  --mono: Consolas, monospace;
+  --r1: 8px;
+  --r2: 12px;
+  --r3: 18px;
+  --u: 4px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 15px/1.5 var(--body);
+  background: var(--ink);
+  color: var(--text);
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+a {
+  color: var(--bright);
+}
+:focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 28px/1 var(--display);
+  letter-spacing: -1px;
+  color: var(--white);
+  text-decoration: none;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+.brand span {
+  color: var(--gold);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r1);
+  border: 1px solid var(--edge);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--soft);
+  text-decoration: none;
+  color: var(--white);
+}
+.btn:hover:not(:disabled) {
+  background: #272727;
+}
+.primary {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: transparent;
+}
+.primary:hover:not(:disabled) {
+  background: var(--bright);
+}
+small,
+.muted {
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

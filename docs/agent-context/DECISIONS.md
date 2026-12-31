@@ -6,3 +6,5 @@
 - Proposta — manter motores instalados fora do produto enquanto a estratégia de licença é avaliada. A decisão sobre o código original consta abaixo.
 
 - Aceita pelo proprietário — nome definitivo AceSync e hospedagem no GitHub. Publicação aberta autorizada. Licença MIT escolhida na implementação para os arquivos originais. Componentes externos mantêm suas licenças.
+
+- Fase 03 · proposta visual baseada na CodeAce conforme orientação do proprietário. Ás com duas setas, tema preto fosco e dourado, guia navegável e simulador web local. A identidade aguarda avaliação. O protótipo não determina a tecnologia do host nativo.

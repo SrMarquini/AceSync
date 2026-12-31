@@ -5,7 +5,11 @@
 [![Testes de contrato](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml/badge.svg)](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-176555)](LICENSE)
 
-O AceSync está em fase de projeto. Hoje você pode executar os testes do contrato de sessão e contribuir com os cenários de uso. Ainda não há instalador, interface gráfica ou controle de aparelhos implementado neste repositório.
+O AceSync já tem um **protótipo navegável**. Depois de baixar o projeto, abra [prototype/index.html](prototype/index.html) no navegador. Experimente a troca de aparelho e a retomada do controle. Os dispositivos são simulados. O aplicativo Windows e a integração física estão em planejamento.
+
+![Estúdio AceSync com prévia simulada de um iPhone e painel de controle](design/studio.png)
+
+Explore a [identidade visual](DESIGN.md) e o [Design System interativo](design/index.html).
 
 ## Por que separar imagem e controle?
 
@@ -28,7 +32,8 @@ Os oito testes usam [uma sessão fictícia](contracts/session.json). Não precis
 | Etapa | Escopo | Estado |
 |---|---|---|
 | 00–02 | [Inventário](docs/00-inventario.md), [produto](docs/01-produto.md), [arquitetura](docs/02-arquitetura.md) e contrato | Disponíveis |
-| 03–04 | Painel de sessão e simulador no Windows | Próxima entrega proposta |
+| 03 | Identidade, Design System e protótipo web | Disponíveis |
+| 04 | Painel nativo Windows e simulador | Próxima entrega proposta |
 | 05–08 | Integrações iOS e Android, MCP e automação supervisionada | Planejadas |
 | 09–13 | Projeção reversa, monitor estendido, acesso remoto e distribuição | Em investigação |
 
@@ -38,6 +43,6 @@ Comece pelo [guia de contribuição](CONTRIBUTING.md). Boas primeiras contribui�
 
 ## Licença e identidade
 
-O conteúdo original do AceSync é distribuído sob a [licença MIT](LICENSE). Veja o [inventário de dependências](docs/02-licencas.md) antes de propor a inclusão de software de terceiros.
+As fontes de terceiros seguem a SIL OFL 1.1, conforme [documentação visual](DESIGN.md). O conteúdo original do AceSync é distribuído sob a [licença MIT](LICENSE). Veja o [inventário de dependências](docs/02-licencas.md) antes de propor a inclusão de software de terceiros.
 
 Projeto independente de SrMarquini, sem vínculo com o aplicativo de tênis de mesmo nome ou com os projetos de terceiros citados na documentação.
