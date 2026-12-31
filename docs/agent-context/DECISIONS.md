@@ -1,0 +1,8 @@
+# Decisões de 31/12/2026
+
+- Aceita pelo proprietário — criar do zero e preservar a infraestrutura funcional. Nova raiz Git local sem dependência de árvore anterior. Sem publicação nesta etapa.
+- Substituída — AceSync como codinome, adiar a marca pública devido à coincidência nas lojas. Ver docs/01-nome.md. TelaPar é uma sugestão anterior, sem aprovação.
+- Proposta — host Windows WPF com adaptadores, separação de vídeo e comandos e retomada local prioritária. Alternativas e consequências em docs/02-arquitetura.md.
+- Proposta — manter motores instalados fora do produto enquanto a estratégia de licença é avaliada. A decisão sobre o código original consta abaixo.
+
+- Aceita pelo proprietário — nome definitivo AceSync e hospedagem no GitHub. Publicação aberta autorizada. Licença MIT escolhida na implementação para os arquivos originais. Componentes externos mantêm suas licenças.

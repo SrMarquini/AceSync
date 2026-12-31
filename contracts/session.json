@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "device": "phone-demo",
+  "session": "session-demo",
+  "geometry": 4,
+  "video": "usb",
+  "input": "wireless",
+  "owner": "agent-demo",
+  "target": "lab-demo",
+  "expires": 30,
+  "capabilities": [
+    "tap",
+    "swipe",
+    "key",
+    "paste"
+  ],
+  "request": {
+    "device": "phone-demo",
+    "session": "session-demo",
+    "geometry": 4,
+    "input": "wireless",
+    "owner": "agent-demo",
+    "target": "lab-demo",
+    "action": "tap",
+    "now": 12
+  },
+  "online": true
+}
