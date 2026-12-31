@@ -57,3 +57,11 @@ Toda entrada deve conferir sessão, dispositivo, prazo monotônico, finalidade, 
 5. Apenas após os testes, decidir se distribuir o motor, manter integração externa ou criar outro mecanismo.
 
 O contrato em contracts é uma especificação executável mínima, não uma implementação de segurança ou de transporte.
+
+## Proposta de integração opcional para agentes
+
+O instalador pode oferecer uma opção por cliente e por usuário para registrar o servidor MCP local e disponibilizar uma skill versionada. Mostrar os arquivos e permissões antes de ativar. Detectar integrações anteriores, evitar duplicatas, preservar personalizações e remover somente o que foi criado pelo AceSync. Manter separada a integração Mirract já existente.
+
+A skill orienta o agente. O servidor aplica permissões e verifica qual aparelho, aplicativo, ação e prazo foram autorizados. Uma tarefa explícita pode começar dentro de uma autorização vigente sem novo clique. Sem autorização ou com mudança de alvo, solicitar confirmação contextual. Ao perder a conexão, expirar ou retomar, invalidar a reserva. Não conceder controle ao conectar o cabo.
+
+Enquanto houver controle, exibir agente, alvo, tempo restante e Retomar controle. O simulador 0.4.1 demonstra a interação. Não há instalação automática nem acesso real neste marco.

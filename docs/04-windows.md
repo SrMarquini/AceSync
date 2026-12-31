@@ -1,4 +1,4 @@
-# AceSync Estúdio 0.4.0 · Windows x64
+# AceSync Estúdio 0.4.1 · Windows x64
 
 Esta versão portátil usa WPF e .NET 10. Simula a sessão no próprio processo, sem API, rede, driver, conta ou celular. Nenhum botão envia comandos ao aparelho, altera o Mirract ou salva capturas. O histórico de até 100 eventos existe apenas durante a execução. A autorização do Codex é ilustrativa e não inicia um agente.
 
@@ -8,8 +8,9 @@ Extraia o ZIP inteiro, mantenha Licenses junto ao executável e abra AceSync.exe
 
 - **Ctrl+D** abre a seleção entre iPhone 16 e Pixel 9 simulados.
 - **F11** amplia e restaura a prévia. **Esc** sai da prévia ampliada.
+- **Agentes de IA** abre a simulação. O botão Retomar controle aparece durante a sessão.
 - **F9** retoma o controle simulado quando a janela principal está ativa. A autorização expira em 60 segundos e o modo volta para observação.
-- **Ajustes** oferece perda de conexão, motor indisponível e ausência de dispositivo. Use Reconectar ou Escolher para recuperar. Em janela compacta, Dispositivos e Atividade também ficam em Ajustes.
+- **Ajustes** oferece perda de conexão, motor indisponível e ausência de dispositivo. Use Reconectar ou Escolher para recuperar. Em janela compacta, Dispositivos, Agentes de IA e Atividade também ficam em Ajustes.
 - A rotação revoga o controle. A troca de aparelho encerra a gravação simulada e reinicia a sessão. Os dados de desempenho e bateria são exemplos fixos.
 
 ## Desenvolvimento

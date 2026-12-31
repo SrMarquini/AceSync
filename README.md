@@ -5,7 +5,7 @@
 [![Testes de contrato](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml/badge.svg)](https://github.com/SrMarquini/AceSync/actions/workflows/contract.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-176555)](LICENSE)
 
-O **AceSync Estúdio 0.4.0** já funciona como aplicativo nativo para Windows em C# e WPF. Os aparelhos, as métricas e as ações de controle são simulados. [Como executar, testar e compilar](docs/04-windows.md).
+O **AceSync Estúdio 0.4.1** já funciona como aplicativo nativo para Windows em C# e WPF. Os aparelhos, as métricas e as ações de controle são simulados. [Como executar, testar e compilar](docs/04-windows.md).
 
 O [protótipo web](prototype/index.html) permanece disponível para experimentar a interface no navegador.
 

@@ -19,7 +19,7 @@
       </header>
       <section class="hero">
         <div>
-          <label>CODEACE &nbsp; / &nbsp; IDENTIDADE 03</label>
+          <label>ACESYNC &nbsp; / &nbsp; IDENTIDADE</label>
           <h1>O ás de espadas<br />em <span>dois sentidos.</span></h1>
           <p>
             O contorno guarda a referência à mágica. No centro, duas setas
@@ -110,7 +110,7 @@
           </p>
         </div>
         <div class="controls">
-          <button class="btn primary" id="test">Autorizar agente</button
+          <button class="btn primary" id="test">Simular agente</button
           ><button class="btn" id="finish">Encerrar</button
           ><button class="btn" disabled>Indisponível</button
           ><output id="state">Observação</output>
@@ -127,7 +127,7 @@
         <div id="steps"></div>
       </section>
       <footer>
-        AceSync · CodeAce
+        AceSync
         <a href="../prototype/index.html">Voltar ao estúdio →</a>
       </footer>
     </main>
@@ -173,13 +173,13 @@
           '<div><i style="height:' + n + 'px"></i>' + n + "</div>",
         );
       el("#test").onclick = () => {
-        const on = el("#test").textContent.startsWith("Autorizar");
+        const on = el("#test").textContent.startsWith("Simular");
         el("#state").textContent = on ? "Agente ativo" : "Controle manual";
-        el("#test").textContent = on ? "Retomar controle" : "Autorizar agente";
+        el("#test").textContent = on ? "Retomar controle" : "Simular agente";
       };
       el("#finish").onclick = () => {
         el("#state").textContent = "Sessão encerrada";
-        el("#test").textContent = "Autorizar agente";
+        el("#test").textContent = "Simular agente";
       };
     </script>
   </body>

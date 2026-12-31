@@ -9,14 +9,12 @@ header,
 .title,
 .subtitle,
 .sidehead,
-.author,
 .identity,
 .overlay,
 .dock,
 .base,
 .dev,
 nav button,
-footer a,
 .stat,
 .num,
 #status,
@@ -69,8 +67,7 @@ button.icon {
   place-items: center;
   border-radius: var(--r1);
 }
-button:hover:not(:disabled):not(.btn),
-footer a:hover {
+button:hover:not(:disabled):not(.btn) {
   color: var(--bright);
   background: #ffffff08;
 }
@@ -106,7 +103,6 @@ nav {
   gap: 5px;
 }
 nav button,
-footer a,
 .dev {
   gap: 12px;
   padding: 13px 12px;
@@ -154,23 +150,6 @@ nav button[aria-current]:hover {
 .dot.live {
   background: var(--live);
   box-shadow: 0 0 0 4px #76dab011;
-}
-footer {
-  margin-top: auto;
-  padding-top: 36px;
-}
-.author {
-  border-top: 1px solid var(--line);
-  padding: 22px 9px 0;
-  margin-top: 14px;
-  font-weight: 600;
-}
-.author img {
-  width: 26px;
-}
-.author small {
-  margin-left: auto;
-  font: 12px var(--mono);
 }
 main {
   display: flex;

@@ -1,10 +1,10 @@
 # AceSync · identidade e interface
 
-A marca nasceu do [portfólio CodeAce](https://codeace.netlify.app/). No [símbolo original](https://codeace.netlify.app/assets/img/logo/logo-puro.svg), o ás de espadas combina programação e mágica. A nova silhueta tem duas setas em sentidos opostos. A de cima traz a imagem, a de baixo devolve os comandos. O verso da carta e a tela fictícia usam o mesmo desenho de linhas douradas.
+O ás de espadas combina programação e mágica. A silhueta tem duas setas em sentidos opostos. A de cima traz a imagem, a de baixo devolve os comandos. O verso da carta e a tela fictícia usam o mesmo desenho de linhas douradas.
 
 ## Abrir a demonstração
 
-Abra [prototype/index.html](prototype/index.html) no navegador depois de baixar o repositório. A assinatura no topo leva ao [guia interativo](design/index.html). Não há dependências de execução externas. Os dados de sessão são fictícios e o histórico dura até recarregar. Os controles simulam mudanças de estado sem gravar áudio, controlar o aparelho ou chamar a API local.
+Abra [prototype/index.html](prototype/index.html) no navegador depois de baixar o repositório. A documentação inclui o [guia interativo](design/index.html). Não há dependências de execução externas. Os dados de sessão são fictícios e o histórico dura até recarregar. Os controles simulam mudanças de estado sem gravar áudio, controlar o aparelho ou chamar a API local.
 
 ## Aplicação do símbolo
 
@@ -20,7 +20,7 @@ Reserve 25% da altura do símbolo em cada direção. Use a assinatura a partir d
 
 ## Sistema visual
 
-A referência cromática é o [tema matte gold da CodeAce](https://codeace.netlify.app/assets/css/theme-matte-gold.css). Os tokens CSS são a fonte de verdade do protótipo em [design/tokens.css](design/tokens.css).
+Os tokens CSS são a fonte de verdade do protótipo em [design/tokens.css](design/tokens.css).
 
 | Papel | Cor | Aplicação |
 |---|---|---|
@@ -35,7 +35,7 @@ Kanit Medium na assinatura. Space Grotesk em títulos, corpo e controles. Consol
 ## Regras de interação
 
 - À esquerda, escolher uma fonte. No centro, conferir imagem, áudio, orientação e gravação. À direita, distinguir transporte da imagem, canal de entrada, controlador e prazo.
-- Iniciar em observação. Autorizar o agente por 60 segundos com confirmação. Retomar imediatamente encerra a autorização. Ao expirar, voltar a observar.
+- Iniciar em observação. Simular por 60 segundos pelo menu Agentes de IA. Exibir Retomar controle só durante a sessão. Retomar imediatamente encerra a autorização. Ao expirar, voltar a observar.
 - Girar a tela revoga o controle simulado. Troca de aparelho, desconexão e perda do motor encerram a sessão anterior. Em Ajustes, reproduzir os estados de falha.
 - Até 950 px a navegação vira uma faixa. Até 720 px o painel de sessão segue a prévia. Esc restaura a prévia ampliada. Foco visível e movimento reduzido respeitam preferências do sistema.
 - Na fase Windows, manter identificação da simulação, distinguir dados ausentes de zero, mostrar retomada mesmo em modo ampliado e validar teclado, leitor de tela, escala de DPI e latência em hardware real.

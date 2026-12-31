@@ -19,14 +19,6 @@
    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
    <Border x:Name="Sidebar" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Width="222" Padding="15,20">
     <DockPanel>
-     <StackPanel DockPanel.Dock="Bottom" x:Name="BrandFooter">
-      <Button x:Name="Guide" Style="{StaticResource Nav}" Tag="{StaticResource ipalette}" Content="Design System" Click="Action"/>
-      <Separator Margin="0,12"/>
-      <StackPanel Orientation="Horizontal" Margin="8,2">
-       <Image Source="Assets/ace.png" Width="27"/><TextBlock Text="CodeAce" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,36,0"/>
-       <TextBlock Text="v0.4" Style="{StaticResource Caption}" VerticalAlignment="Center"/>
-      </StackPanel>
-     </StackPanel>
      <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel>
        <TextBlock Text="ESPAÇO DE TRABALHO" Style="{StaticResource Caption}" Margin="10,4,0,12"/>

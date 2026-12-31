@@ -89,7 +89,9 @@ internal static class Program
         }
         Frame(1400,850,"Estudio");
         Check(Item<Border>("Sidebar").Visibility == Visibility.Visible, "Menu completo");
-        Choose("Agent","Autorizar por 60 s");
+        Check(Item<Button>("Agent").Visibility == Visibility.Collapsed, "Sem ação de IA em repouso");
+        Choose("Agents","Simular por 60 s");
+        Check(Item<Button>("Agent").Visibility == Visibility.Visible, "Retomada disponível");
         Click("Expand");
         Check(Item<Button>("Reclaim").Visibility == Visibility.Visible, "Retomada ampliada");
         Click("Reclaim");
@@ -119,6 +121,7 @@ internal static class Program
         Check(Item<Button>("Agent").IsEnabled,"Reconexão");
         Frame(830,550,"Compacta");
         Check(Item<Border>("Sidebar").Visibility == Visibility.Collapsed,"Modo compacto");
+        Check(Item<Button>("Agent").Visibility == Visibility.Collapsed, "Reconexão sem autorização");
         window.Close();
         app.Shutdown();
     }

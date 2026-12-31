@@ -17,8 +17,6 @@ const icons = {
   camera: "M3 7h4l2-3h6l2 3h4v13H3Zm5 6a4 4 0 1 0 8 0 4 4 0 0 0-8 0",
   flash: "M14 2 4 14h7l-1 8 10-12h-7Z",
   rotate: "M4 10a8 8 0 1 1 1 7M4 4v6h6M9 13l4-4 4 4-4 4Z",
-  palette:
-    "M12 22a10 10 0 1 1 10-10q0 4-4 4h-3q-3 0-2 3t-1 3ZM7 12h.1M10 7h.1M16 8h.1",
   volume: "M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12",
   mute: "M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6",
   wifi: "M2 8q10-9 20 0M5 12q7-6 14 0m-11 4q4-4 8 0m-4 3h.1",
@@ -186,10 +184,8 @@ function render() {
       ? "Apenas visualização. Nenhum comando será enviado."
       : "Você controla o aparelho pelo mouse e teclado.";
   $("#agent").disabled = !live;
-  $("#agent").innerHTML =
-    mode === "agent"
-      ? icon("pointer") + "Retomar controle"
-      : icon("bot") + "Autorizar agente";
+  $("#agent").hidden = mode !== "agent";
+  $("#agent").innerHTML = icon("pointer") + "Retomar controle";
   sym(
     "#audio",
     audio ? "volume" : "mute",
@@ -295,14 +291,16 @@ document.addEventListener("click", (e) => {
   if (a === "help")
     return modal(
       "Sobre a simulação",
-      '<p>Escolha uma fonte, gire a prévia e alterne o controle. Áudio, imagens, métricas e gravações são fictícios. Nenhum arquivo é salvo. Esc restaura a prévia.</p><a href="../design/index.html">Conhecer o Design System</a>',
+      '<p>Escolha uma fonte, gire a prévia e alterne o controle. Áudio, imagens, métricas e gravações são fictícios. Nenhum arquivo é salvo. Esc restaura a prévia.</p>',
     );
-  if (a === "agents" && mode !== "agent")
+  if (a === "agents" && mode === "agent")
+    return modal("Codex no controle", "<p>Sessão simulada no Mirract Lab.</p>" + btn("reclaim", "Retomar controle", true));
+  if (a === "agents")
     return modal(
-      "Autorizar o Codex?",
+      "Agentes de IA",
       connected
         ? "<p>Simule uma sessão de 60 segundos no Mirract Lab com leitura da tela, toques e teclado. Você pode retomar o controle a qualquer momento.</p>" +
-            btn("allow", "Autorizar por 60 s", true) +
+            btn("allow", "Simular por 60 s", true) +
             btn("close", "Cancelar")
         : "<p>Conecte uma fonte primeiro.</p>" + btn("devices", "Dispositivos"),
     );
@@ -345,8 +343,8 @@ document.addEventListener("click", (e) => {
     notice(connected ? "Sessão iniciada" : "Sessão encerrada");
   }
   if (connected) {
-    if (a === "view" || a === "manual" || a === "agents" || a === "allow") {
-      setMode(a === "allow" ? "agent" : a === "agents" ? "manual" : a);
+    if (a === "view" || a === "manual" || a === "reclaim" || a === "allow") {
+      setMode(a === "allow" ? "agent" : a === "reclaim" ? "manual" : a);
       notice(
         mode === "view"
           ? "Modo de observação"

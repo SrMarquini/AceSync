@@ -80,7 +80,6 @@ public partial class MainWindow : Window
         Mini.Width = shortWindow ? 22 : 33;
         ControlDivider.Margin = new Thickness(0, shortWindow ? 8 : 20, 0, shortWindow ? 8 : 20);
         Sidebar.Visibility = ShowIf(!wide && !compact);
-        BrandFooter.Visibility = ShowIf(Root.ActualHeight >= 680);
         Inspector.Visibility = ShowIf(!wide);
         Inspector.Width = compact ? 266 : 300;
         Center.Margin = new Thickness(compact ? 14 : 28, 16, compact ? 14 : 28, 20);
@@ -155,8 +154,9 @@ public partial class MainWindow : Window
         Hint.Text = !live ? "Conecte uma fonte para liberar o controle." : session.Mode == Access.Manual ?
             "Mouse e teclado simulados. Nenhum comando sai do estúdio." :
             "Apenas visualização. Nenhum comando será enviado.";
-        Agent.Tag = Glyph(agent ? "pointer" : "bot");
-        Agent.Content = agent ? "Retomar controle" : "Autorizar agente";
+        Agent.Visibility = ShowIf(agent);
+        Agent.Tag = Glyph("pointer");
+        Agent.Content = "Retomar controle";
         Fps.Text = live ? "60" : "—";
         Latency.Text = live ? "2,6 ms" : "—";
         Audio.Text = live ? session.Audio ? "48 kHz" : "Mudo" : "—";
@@ -239,15 +239,16 @@ public partial class MainWindow : Window
         if (!session.Live) { SelectDevice(); return; }
         if (session.Mode == Access.Agent) { session.SetManual(true); return; }
         long revision = session.Revision;
-        if (Ask("Autorizar o Codex?", $"Simular por 60 segundos a leitura, toques e teclado no Mirract Lab do {session.Device.Name}. F9 retoma o controle enquanto a janela estiver ativa. Nenhum agente real será iniciado.", "Autorizar por 60 s") != null)
+        if (Ask("Agentes de IA", $"Simular por 60 segundos a leitura, toques e teclado no Mirract Lab do {session.Device.Name}. F9 retoma o controle enquanto a janela estiver ativa. Nenhum agente real será iniciado.", "Simular por 60 s") != null)
             session.Authorize(revision);
     }
 
     private void Scenarios()
     {
-        switch (Ask("Opções de sessão", "Simule estados sem alterar o Windows ou o celular.", "Dispositivos", "Atividade", "Conexão perdida", "Motor indisponível", "Sem dispositivo", "Reiniciar demonstração"))
+        switch (Ask("Opções de sessão", "Simule estados sem alterar o Windows ou o celular.", "Dispositivos", "Agentes de IA", "Atividade", "Conexão perdida", "Motor indisponível", "Sem dispositivo", "Reiniciar demonstração"))
         {
             case "Dispositivos": SelectDevice(); break;
+            case "Agentes de IA": Control(); break;
             case "Atividade": HistoryDialog(); break;
             case "Conexão perdida": session.Reset(Link.Lost); break;
             case "Motor indisponível": session.Reset(Link.MissingEngine); break;
@@ -276,14 +277,14 @@ public partial class MainWindow : Window
                 break;
             case "Manual": case "Reclaim": session.SetManual(true); break;
             case "Observe": session.SetManual(false); break;
-            case "Agent": case "Agents": Control(); break;
+            case "Agent": session.SetManual(true); break;
+            case "Agents": Control(); break;
             case "Rotate": session.Rotate(); break;
             case "Sound": session.ToggleAudio(); break;
             case "Record": session.ToggleRecording(); break;
             case "Shot": session.Capture(); break;
             case "Expand": wide = !wide; break;
-            case "Help": Ask("AceSync · Estúdio", "Simulador local. Nenhuma imagem, gravação ou comando sai deste aplicativo.\n\nCtrl+D · Dispositivos\nF11 · Ampliar prévia\nEsc · Restaurar\nF9 · Retomar controle\n\nEm janelas compactas, use Ajustes para abrir Dispositivos e Atividade."); return;
-            case "Guide": Ask("Design System", "Ás de espadas · CodeAce\n\nOuro #D4AF37 · Fosco #0F0F0F\nKanit e Space Grotesk\n\nO guia interativo fica em design/index.html no projeto AceSync."); return;
+            case "Help": Ask("AceSync · Estúdio", "Simulador local. Nenhuma imagem, gravação ou comando sai deste aplicativo.\n\nCtrl+D · Dispositivos\nF11 · Ampliar prévia\nEsc · Restaurar\nF9 · Retomar controle\n\nEm janelas compactas, use Ajustes para abrir Dispositivos, Agentes de IA e Atividade."); return;
         }
         Render();
         if (button == Sound || button == Shot || button == Record || button == Rotate || button == Reclaim)

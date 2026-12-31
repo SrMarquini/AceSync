@@ -10,12 +10,7 @@
   </head>
   <body>
     <header>
-      <a
-        class="brand"
-        href="../design/index.html"
-        aria-label="AceSync · Identidade visual"
-        ><img src="../design/ace.svg" alt="" /><b>Ace<span>Sync</span></b></a
-      >
+      <div class="brand"><img src="../design/ace.svg" alt="" /><b>Ace<span>Sync</span></b></div>
       <div class="right">
         <span class="demo">Simulação</span
         ><button
@@ -52,12 +47,6 @@
           ></button>
         </div>
         <div id="devices"></div>
-        <footer>
-          <a href="../design/index.html" data-icon="palette">Design System</a>
-          <div class="author">
-            <img src="../design/ace.svg" alt="" /> CodeAce <small>v0.3</small>
-          </div>
-        </footer>
       </aside>
       <main>
         <div class="title">
@@ -140,7 +129,7 @@
             ><button data-action="manual" data-icon="pointer">Manual</button>
           </div>
           <p id="hint"></p>
-          <button class="btn primary" id="agent" data-action="agents"></button>
+          <button class="btn primary" id="agent" hidden data-action="reclaim"></button>
         </section>
         <section class="metrics">
           <div class="row">
